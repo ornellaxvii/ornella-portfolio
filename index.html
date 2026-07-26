@@ -465,7 +465,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .case-tagline{margin-top:1.2em;max-width:46ch;font-size:1.05rem}
 .case-cover{position:relative;width:100%;aspect-ratio:16/9;margin:clamp(28px,4vw,56px) 0 0}
 .case-cover .ph{position:absolute;inset:0}
-.case-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin:0 var(--pad) clamp(48px,7vw,100px)}
+.case-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin:0 var(--pad)}
 .case-fact{background:var(--ivory);padding:22px clamp(16px,2vw,26px)}
 .case-fact p{margin-top:.5em;font-size:.92rem;line-height:1.5}
 .case-body{padding:clamp(48px,7vw,100px) var(--pad);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:start}
@@ -727,6 +727,17 @@ var I18N = {
     brandsLabel:'Trusted by leading brands',
     featuredEyebrow:'Featured project', viewProject:'View the project',
     caseClient:'Client', caseService:'Service', caseYear:'Year', caseRole:'Role', nextProject:'Next project',
+    caseStudyLabel:'Case study',
+    caseBriefTitle:'The brief', caseWorkTitle:'The work',
+    caseBriefP1:'Replace this with the story of the project — the challenge the brand came with, and what success looked like. This is placeholder copy so the page reads as finished until you send the real write-up.',
+    caseBriefP2:'Add a second paragraph on your approach: the idea that anchored the work, and how you translated it into a system the brand could actually use.',
+    caseWorkP1:'Describe what you delivered and why each decision was made. Keep it specific — the materials, the constraints, the details only the designer would notice.',
+    caseDeliverables:'Deliverables',
+    delivIdentity:'Identity', delivIdentityV:'Logo & system',
+    delivArt:'Art direction', delivArtV:'Styling & shoot',
+    delivLayout:'Layout', delivLayoutV:'Print & digital',
+    delivGuide:'Guidelines', delivGuideV:'Brand book',
+    selectedWork:'Selected work', sendImage:'Send your image', sendShort:'Send',
     servicesLabel:'What I do',
     service1Title:'Brand Identity',
     service1Desc:'Thoughtful identities built with clarity and character. From logos, colour and typography to packaging and brand guidelines, every element is designed to belong together and work beautifully in practice.',
@@ -771,6 +782,17 @@ var I18N = {
     brandsLabel:'Ils me font confiance',
     featuredEyebrow:'Projet à la une', viewProject:'Voir le projet',
     caseClient:'Client', caseService:'Service', caseYear:'Année', caseRole:'Rôle', nextProject:'Projet suivant',
+    caseStudyLabel:'Étude de cas',
+    caseBriefTitle:'Le brief', caseWorkTitle:'Le travail',
+    caseBriefP1:'Remplacez ce texte par l\'histoire du projet — le défi apporté par la marque, et à quoi ressemblait le succès. Ceci est un texte provisoire pour que la page paraisse terminée en attendant votre texte définitif.',
+    caseBriefP2:'Ajoutez un second paragraphe sur votre approche : l\'idée qui a guidé le travail, et comment vous l\'avez traduite en un système que la marque peut réellement utiliser.',
+    caseWorkP1:'Décrivez ce que vous avez livré et pourquoi chaque décision a été prise. Restez précis — les matériaux, les contraintes, les détails que seul un designer remarquerait.',
+    caseDeliverables:'Livrables',
+    delivIdentity:'Identité', delivIdentityV:'Logo & système',
+    delivArt:'Direction artistique', delivArtV:'Stylisme & shooting',
+    delivLayout:'Mise en page', delivLayoutV:'Print & digital',
+    delivGuide:'Charte graphique', delivGuideV:'Brand book',
+    selectedWork:'Sélection de travaux', sendImage:'Envoyez votre image', sendShort:'Envoyer',
     servicesLabel:'Ce que je fais',
     service1Title:'Identité de marque',
     service1Desc:'Des identités réfléchies, construites avec clarté et caractère. Des logos, couleurs et typographies au packaging et aux chartes graphiques, chaque élément est pensé pour s\'assembler et fonctionner harmonieusement dans la pratique.',
@@ -815,6 +837,17 @@ var I18N = {
     brandsLabel:'Dipercaya oleh merek-merek terkemuka',
     featuredEyebrow:'Proyek unggulan', viewProject:'Lihat proyek',
     caseClient:'Klien', caseService:'Layanan', caseYear:'Tahun', caseRole:'Peran', nextProject:'Proyek berikutnya',
+    caseStudyLabel:'Studi kasus',
+    caseBriefTitle:'Brief', caseWorkTitle:'Hasil karya',
+    caseBriefP1:'Ganti ini dengan cerita proyek — tantangan yang dibawa brand, dan seperti apa keberhasilannya. Ini adalah teks sementara agar halaman terlihat selesai sampai Anda mengirim tulisan aslinya.',
+    caseBriefP2:'Tambahkan paragraf kedua tentang pendekatan Anda: ide yang menjadi dasar karya ini, dan bagaimana Anda menerjemahkannya menjadi sistem yang benar-benar bisa digunakan brand tersebut.',
+    caseWorkP1:'Jelaskan apa yang Anda hasilkan dan mengapa setiap keputusan diambil. Buat spesifik — material, batasan, detail yang hanya disadari oleh seorang desainer.',
+    caseDeliverables:'Yang Dihasilkan',
+    delivIdentity:'Identitas', delivIdentityV:'Logo & sistem',
+    delivArt:'Arahan Visual', delivArtV:'Styling & pemotretan',
+    delivLayout:'Tata Letak', delivLayoutV:'Cetak & digital',
+    delivGuide:'Panduan', delivGuideV:'Buku brand',
+    selectedWork:'Karya pilihan', sendImage:'Kirim gambar Anda', sendShort:'Kirim',
     servicesLabel:'Yang saya kerjakan',
     service1Title:'Identitas Merek',
     service1Desc:'Identitas yang penuh pertimbangan, dibangun dengan kejelasan dan karakter. Mulai dari logo, warna, dan tipografi hingga kemasan dan panduan merek, setiap elemen dirancang agar saling melengkapi dan berfungsi dengan indah dalam praktiknya.',
@@ -1078,7 +1111,7 @@ function caseHTML(slug){
   return ''+
   '<section class="case-hero">'+
     '<a class="case-back" href="#work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg> '+L.backPortfolio+'</a>'+
-    '<div class="case-meta"><span class="eyebrow">'+L.featuredEyebrow+' — '+c.num+'</span><span class="eyebrow" style="color:var(--muted)">'+c.client+'</span></div>'+
+    '<div class="case-meta"><span class="eyebrow">'+L.caseStudyLabel+' — '+c.num+'</span><span class="eyebrow" style="color:var(--muted)">'+c.client+'</span></div>'+
     '<h1 class="case-title">'+title+'</h1>'+
     '<p class="case-tagline lede">'+tagline+'</p>'+
     '<div class="case-cover"><div class="ph" style="background-image:url('+fp.img+');background-size:cover;background-position:center"></div></div>'+
@@ -1089,6 +1122,29 @@ function caseHTML(slug){
     '<div class="case-fact"><span class="eyebrow">'+L.caseYear+'</span><p>'+c.year+'</p></div>'+
     '<div class="case-fact"><span class="eyebrow">'+L.caseRole+'</span><p>'+L.heroEyebrow+'</p></div>'+
   '</div>'+
+  '<section class="case-body">'+
+    '<div>'+
+      '<h2>'+L.caseBriefTitle+'</h2>'+
+      '<p class="lede">'+L.caseBriefP1+'</p>'+
+      '<p class="lede">'+L.caseBriefP2+'</p>'+
+      '<h2 style="margin-top:1.6em">'+L.caseWorkTitle+'</h2>'+
+      '<p class="lede">'+L.caseWorkP1+'</p>'+
+    '</div>'+
+    '<aside class="case-side"><span class="eyebrow">'+L.caseDeliverables+'</span><ul>'+
+      '<li><span>'+L.delivIdentity+'</span><span>'+L.delivIdentityV+'</span></li>'+
+      '<li><span>'+L.delivArt+'</span><span>'+L.delivArtV+'</span></li>'+
+      '<li><span>'+L.delivLayout+'</span><span>'+L.delivLayoutV+'</span></li>'+
+      '<li><span>'+L.delivGuide+'</span><span>'+L.delivGuideV+'</span></li>'+
+    '</ul></aside>'+
+  '</section>'+
+  '<section class="case-gallery"><span class="eyebrow">'+L.selectedWork+'</span><div class="gallery-grid">'+
+    '<div class="ph g-wide" role="img" aria-label="Gallery image 1"><span class="ph__tag">Image 01<b>'+L.sendImage+'</b>16:9</span></div>'+
+    '<div class="ph g-half" role="img" aria-label="Gallery image 2"><span class="ph__tag">Image 02<b>'+L.sendImage+'</b>4:3</span></div>'+
+    '<div class="ph g-half" role="img" aria-label="Gallery image 3"><span class="ph__tag">Image 03<b>'+L.sendImage+'</b>4:3</span></div>'+
+    '<div class="ph g-third" role="img" aria-label="Gallery image 4"><span class="ph__tag">Image 04<b>'+L.sendShort+'</b>3:4</span></div>'+
+    '<div class="ph g-third" role="img" aria-label="Gallery image 5"><span class="ph__tag">Image 05<b>'+L.sendShort+'</b>3:4</span></div>'+
+    '<div class="ph g-third" role="img" aria-label="Gallery image 6"><span class="ph__tag">Image 06<b>'+L.sendShort+'</b>3:4</span></div>'+
+  '</div></section>'+
   '<section class="case-next"><div><span class="case-next__label">'+L.nextProject+'</span><h2 class="case-next__title">'+nxtTitle+'</h2></div>'+
     '<a class="arrowlink" href="#project/'+nxtSlug+'">'+L.viewProject+' <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12L12 4M12 4H5M12 4V11"/></svg></a>'+
   '</section>';
