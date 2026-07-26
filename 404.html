@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Ornella</title>
+<script>
+  // Redirect deep-links (e.g. /about, /project/arhaus) back to the single-page app,
+  // preserving the intended path via a ?p= query param that index.html restores.
+  var l = window.location;
+  l.replace(
+    l.protocol + '//' + l.host + '/?p=' + encodeURIComponent(l.pathname + l.search) + l.hash
+  );
+</script>
+</head>
+<body></body>
+</html>
