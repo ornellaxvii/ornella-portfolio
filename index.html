@@ -1121,13 +1121,200 @@ document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
 /* ================= single-file case-study router ================= */
 var CASES = {
-  'orville-essential':      {num:'01', client:'Orville Essential',      service:'Brand Identity & Packaging',     year:'2025'},
-  'arhaus':                 {num:'02', client:'Arhaus',                 service:'Catalogue Design',               year:'2025'},
-  'soo-santai':             {num:'03', client:'Soo Santaï',             service:'Social & Catalogue Design',      year:'2024'},
-  'les-jardins':            {num:'04', client:'Les Jardins',            service:'Catalogue Design',               year:'2024'},
-  'kabann-living':          {num:'05', client:'Kabann Living',          service:'Product Styling & Photography',  year:'2025'},
-  'mademoiselle-kelapa':    {num:'06', client:'Mademoiselle Kelapa',    service:'Product Styling & Social',       year:'2024'},
-  'sunrise-paradise':       {num:'07', client:'Sunrise Paradise',       service:'Content Direction & Photography',year:'2024'}
+  'orville-essential':      {num:'01', client:'Orville Essential',      service:'Brand Identity & Packaging',     year:'2025', custom:{
+    role:{en:'Founder & Creative Director', fr:'Fondatrice & Directrice Cr\u00e9ative', id:'Pendiri & Direktur Kreatif'},
+    briefP1:{
+      en:'Orville Essential was born from a desire to create a more thoughtful approach to everyday personal care. As both founder and creative director, I set out to build a brand that felt calm, refined and intentionally understated\u2014moving away from the overly clinical or overly rustic aesthetics often found within the category.',
+      fr:'Orville Essential est n\u00e9 d\u2019une volont\u00e9 de proposer une approche plus r\u00e9fl\u00e9chie du soin quotidien. En tant que fondatrice et directrice cr\u00e9ative, j\u2019ai voulu construire une marque qui se ressent comme calme, raffin\u00e9e et volontairement sobre \u2014 en s\u2019\u00e9loignant des esth\u00e9tiques trop cliniques ou trop rustiques que l\u2019on retrouve souvent dans cette cat\u00e9gorie.',
+      id:'Orville Essential lahir dari keinginan untuk menghadirkan pendekatan yang lebih penuh pertimbangan terhadap perawatan diri sehari-hari. Sebagai pendiri sekaligus direktur kreatif, saya membangun sebuah brand yang terasa tenang, halus, dan sengaja dibuat understated\u2014menjauh dari estetika yang terlalu klinis atau terlalu rustic yang sering ditemukan dalam kategori ini.'
+    },
+    briefP2:{
+      en:'Every decision was guided by the belief that daily rituals should feel beautiful, tactile and effortless. The result is a visual identity that balances natural simplicity with quiet luxury, creating a brand experience that feels timeless, authentic and considered.',
+      fr:'Chaque d\u00e9cision a \u00e9t\u00e9 guid\u00e9e par la conviction que les rituels du quotidien doivent \u00eatre beaux, tactiles et sans effort. Le r\u00e9sultat est une identit\u00e9 visuelle qui \u00e9quilibre simplicit\u00e9 naturelle et luxe discret, cr\u00e9ant une exp\u00e9rience de marque intemporelle, authentique et pens\u00e9e avec soin.',
+      id:'Setiap keputusan dipandu oleh keyakinan bahwa ritual harian seharusnya terasa indah, taktil, dan effortless. Hasilnya adalah identitas visual yang menyeimbangkan kesederhanaan alami dengan kemewahan yang tenang, menciptakan pengalaman brand yang terasa timeless, otentik, dan penuh pertimbangan.'
+    },
+    workP1:{
+      en:'I developed the complete visual identity, from brand strategy and logo design to packaging, art direction and digital applications. The design system combines restrained typography, soft neutral tones and generous white space to create a cohesive visual language across every touchpoint.',
+      fr:'J\u2019ai d\u00e9velopp\u00e9 l\u2019identit\u00e9 visuelle compl\u00e8te, de la strat\u00e9gie de marque et la cr\u00e9ation du logo jusqu\u2019au packaging, \u00e0 la direction artistique et aux applications digitales. Le syst\u00e8me graphique associe une typographie sobre, des tons neutres et doux et de g\u00e9n\u00e9reux espaces blancs pour cr\u00e9er un langage visuel coh\u00e9rent sur chaque point de contact.',
+      id:'Saya mengembangkan identitas visual secara menyeluruh, mulai dari strategi brand dan desain logo hingga kemasan, arahan visual, dan aplikasi digital. Sistem desain ini memadukan tipografi yang minim, warna netral yang lembut, dan ruang kosong yang lapang untuk menciptakan bahasa visual yang konsisten di setiap titik sentuh.'
+    },
+    workP2:{
+      en:'Packaging was designed with longevity and scalability in mind, allowing future products to integrate seamlessly while maintaining a consistent brand presence. Photography and styling reinforce the same philosophy through natural materials, subtle textures and clean compositions that celebrate the products without unnecessary distraction.',
+      fr:'Le packaging a \u00e9t\u00e9 pens\u00e9 pour durer et \u00e9voluer, permettant aux futurs produits de s\u2019int\u00e9grer facilement tout en conservant une pr\u00e9sence de marque coh\u00e9rente. La photographie et le stylisme renforcent la m\u00eame philosophie \u00e0 travers des mati\u00e8res naturelles, des textures subtiles et des compositions \u00e9pur\u00e9es qui mettent en valeur les produits sans distraction inutile.',
+      id:'Kemasan dirancang dengan memperhatikan daya tahan dan skalabilitas, memungkinkan produk-produk mendatang menyatu dengan mulus sambil tetap menjaga kehadiran brand yang konsisten. Fotografi dan styling memperkuat filosofi yang sama melalui material alami, tekstur halus, dan komposisi bersih yang menonjolkan produk tanpa gangguan yang tidak perlu.'
+    },
+    deliverables:{
+      en:[['Brand Strategy','Positioning & Brand Foundation'],['Visual Identity','Logo & Design System'],['Packaging Design','Labels & Product Packaging'],['Art Direction','Photography & Styling'],['Digital Design','Website & Social Media'],['Brand Guidelines','Visual Standards & Assets']],
+      fr:[['Strat\u00e9gie de marque','Positionnement & fondations'],['Identit\u00e9 visuelle','Logo & syst\u00e8me graphique'],['Design packaging','\u00c9tiquettes & emballages'],['Direction artistique','Photographie & stylisme'],['Design digital','Site web & r\u00e9seaux sociaux'],['Charte graphique','Normes visuelles & ressources']],
+      id:[['Strategi Brand','Positioning & Fondasi Brand'],['Identitas Visual','Logo & Sistem Desain'],['Desain Kemasan','Label & Kemasan Produk'],['Arahan Visual','Fotografi & Styling'],['Desain Digital','Website & Media Sosial'],['Panduan Brand','Standar Visual & Aset']]
+    }
+  }},
+  'arhaus':                 {num:'02', client:'Arhaus',                 service:'Catalogue Design',               year:'2025', custom:{
+    briefP1:{
+      en:'Arhaus required a catalogue that reflected the brand’s refined aesthetic while presenting its furniture collections with clarity and consistency. The objective was to create editorial layouts that balanced inspiration with functionality, allowing each product to be showcased in a way that felt elevated, spacious and easy to navigate.',
+      fr:'Arhaus avait besoin d’un catalogue reflétant l’esthétique raffinée de la marque tout en présentant ses collections de mobilier avec clarté et cohérence. L’objectif était de créer des mises en page éditoriales alliant inspiration et fonctionnalité, permettant à chaque produit d’être mis en valeur de manière élégante, aérée et facile à parcourir.',
+      id:'Arhaus membutuhkan katalog yang mencerminkan estetika brand yang elegan sekaligus menampilkan koleksi furniturnya dengan jelas dan konsisten. Tujuannya adalah menciptakan tata letak editorial yang menyeimbangkan inspirasi dan fungsi, sehingga setiap produk dapat ditampilkan dengan cara yang terasa elevated, lapang, dan mudah dinavigasi.'
+    },
+    briefP2:{
+      en:'The focus was on visual storytelling rather than redesigning the brand itself, ensuring every page remained faithful to the existing identity while enhancing the overall customer experience.',
+      fr:'L’accent a été mis sur la narration visuelle plutôt que sur une refonte de la marque, en veillant à ce que chaque page reste fidèle à l’identité existante tout en enrichissant l’expérience client globale.',
+      id:'Fokusnya adalah pada visual storytelling, bukan mendesain ulang brand itu sendiri, memastikan setiap halaman tetap setia pada identitas yang sudah ada sambil meningkatkan pengalaman pelanggan secara keseluruhan.'
+    },
+    workP1:{
+      en:'Working within the established Arhaus brand guidelines, I designed catalogue layouts and developed the visual presentation of each collection. Careful attention was given to typography, composition, image sequencing and spacing to create a cohesive editorial flow across the publication.',
+      fr:'En travaillant dans le cadre des lignes directrices établies par Arhaus, j’ai conçu les mises en page du catalogue et développé la présentation visuelle de chaque collection. Une attention particulière a été portée à la typographie, à la composition, à l’enchainement des images et à l’espacement afin de créer une continuité éditoriale cohérente tout au long de la publication.',
+      id:'Bekerja dalam panduan brand Arhaus yang sudah ada, saya mendesain tata letak katalog dan mengembangkan presentasi visual dari setiap koleksi. Perhatian khusus diberikan pada tipografi, komposisi, urutan gambar, dan spacing untuk menciptakan alur editorial yang menyatu di seluruh publikasi.'
+    },
+    workP2:{
+      en:'I also directed the styling and visual arrangement of products, ensuring each page communicated craftsmanship, materiality and atmosphere while maintaining consistency throughout both print and digital formats.',
+      fr:'J’ai également dirigé le stylisme et l’agencement visuel des produits, en veillant à ce que chaque page communique le savoir-faire, la matérialité et l’atmosphère, tout en maintenant une cohérence entre les formats imprimé et digital.',
+      id:'Saya juga mengarahkan styling dan penataan visual produk, memastikan setiap halaman mengomunikasikan craftsmanship, materialitas, dan suasana, sambil menjaga konsistensi di seluruh format cetak maupun digital.'
+    },
+    deliverables:{
+      en:[['Catalogue Design','Editorial Layouts'],['Art Direction','Product Styling'],['Visual Design','Page Composition'],['Typography','Editorial Hierarchy'],['Print Production','Print-Ready Artwork'],['Digital Assets','Digital Catalogue']],
+      fr:[['Design de catalogue','Mises en page éditoriales'],['Direction artistique','Stylisme produit'],['Design visuel','Composition de page'],['Typographie','Hiérarchie éditoriale'],['Production print','Fichiers prêts à imprimer'],['Ressources digitales','Catalogue digital']],
+      id:[['Desain Katalog','Tata Letak Editorial'],['Arahan Visual','Styling Produk'],['Desain Visual','Komposisi Halaman'],['Tipografi','Hierarki Editorial'],['Produksi Cetak','Materi Siap Cetak'],['Aset Digital','Katalog Digital']]
+    }
+  }},
+  'soo-santai':             {num:'03', client:'Soo Santaï',             service:'Social Media & Catalogue Design',year:'2024', custom:{
+    briefP1:{
+      en:'Soo Santai needed a cohesive visual presence across social media and catalogue materials that reflected the relaxed, contemporary character of the brand. The objective was to present the furniture in a way that felt polished and aspirational while remaining warm, approachable and suited to a laid-back lifestyle.',
+      fr:'Soo Santai avait besoin d’une présence visuelle cohérente sur les réseaux sociaux et le catalogue, reflétant le caractère décontracté et contemporain de la marque. L’objectif était de présenter le mobilier de façon soignée et aspirationnelle, tout en restant chaleureux, accessible et adapté à un mode de vie détendu.',
+      id:'Soo Santai membutuhkan kehadiran visual yang menyatu di media sosial dan materi katalog, mencerminkan karakter brand yang santai dan kontemporer. Tujuannya adalah menampilkan furnitur dengan cara yang polished dan aspirational, sambil tetap terasa hangat, approachable, dan sesuai dengan gaya hidup yang santai.'
+    },
+    briefP2:{
+      en:'The project focused on creating visual consistency across different formats, ensuring the brand maintained a recognisable look throughout its Instagram presence and product catalogue.',
+      fr:'Le projet s’est concentré sur la création d’une cohérence visuelle entre les différents formats, garantissant à la marque un look reconnaissable sur l’ensemble de sa présence Instagram et de son catalogue produit.',
+      id:'Proyek ini berfokus pada menciptakan konsistensi visual di berbagai format, memastikan brand mempertahankan tampilan yang mudah dikenali di seluruh kehadiran Instagram dan katalog produknya.'
+    },
+    workP1:{
+      en:'I developed the visual direction for Soo Santai’s social media, including Instagram grid planning, post layouts and campaign imagery. Each piece was designed to work individually while contributing to a balanced and cohesive feed.',
+      fr:'J’ai développé la direction visuelle des réseaux sociaux de Soo Santai, incluant la planification de la grille Instagram, les mises en page des publications et les visuels de campagne. Chaque élément a été conçu pour fonctionner individuellement tout en contribuant à un feed équilibré et cohérent.',
+      id:'Saya mengembangkan arahan visual untuk media sosial Soo Santai, termasuk perencanaan grid Instagram, tata letak post, dan visual kampanye. Setiap elemen dirancang agar dapat berdiri sendiri sekaligus berkontribusi pada feed yang seimbang dan menyatu.'
+    },
+    workP2:{
+      en:'Alongside the social content, I designed catalogue layouts that presented the collection with clarity and strong visual rhythm. Careful attention was given to image selection, spacing, typography and product arrangement to create a consistent experience across both digital and catalogue applications.',
+      fr:'En parallèle du contenu social, j’ai conçu les mises en page du catalogue en présentant la collection avec clarté et un rythme visuel fort. Une attention particulière a été portée à la sélection des images, à l’espacement, à la typographie et à l’agencement des produits afin de créer une expérience cohérente entre les supports digitaux et le catalogue.',
+      id:'Selain konten sosial, saya mendesain tata letak katalog yang menampilkan koleksi dengan jelas dan ritme visual yang kuat. Perhatian khusus diberikan pada pemilihan gambar, spacing, tipografi, dan penataan produk untuk menciptakan pengalaman yang konsisten di seluruh aplikasi digital dan katalog.'
+    },
+    deliverables:{
+      en:[['Social Media Design','Instagram Content'],['Instagram Grid','Visual Planning'],['Catalogue Design','Editorial Layout'],['Visual Direction','Image Selection'],['Content Styling','Product Presentation'],['Digital Assets','Campaign Materials']],
+      fr:[['Design réseaux sociaux','Contenu Instagram'],['Grille Instagram','Planification visuelle'],['Design de catalogue','Mise en page éditoriale'],['Direction visuelle','Sélection d’images'],['Stylisme de contenu','Présentation produit'],['Ressources digitales','Supports de campagne']],
+      id:[['Desain Media Sosial','Konten Instagram'],['Grid Instagram','Perencanaan Visual'],['Desain Katalog','Tata Letak Editorial'],['Arahan Visual','Pemilihan Gambar'],['Styling Konten','Presentasi Produk'],['Aset Digital','Materi Kampanye']]
+    }
+  }},
+  'les-jardins':            {num:'04', client:'Les Jardins',            service:'Catalogue Styling',              year:'2024', custom:{
+    role:{en:'Visual Stylist', fr:'Styliste visuelle', id:'Visual Stylist'},
+    briefP1:{
+      en:'Les Jardins required a refined visual presentation for its catalogue that would highlight the character, materials and craftsmanship of each collection. The objective was to create a cohesive styling direction that felt elegant, natural and aligned with the brand’s established identity.',
+      fr:'Les Jardins avait besoin d’une présentation visuelle raffinée pour son catalogue, mettant en valeur le caractère, les matériaux et le savoir-faire de chaque collection. L’objectif était de créer une direction de stylisme cohérente, à la fois élégante, naturelle et fidèle à l’identité établie de la marque.',
+      id:'Les Jardins membutuhkan presentasi visual yang halus untuk katalognya, yang menonjolkan karakter, material, dan craftsmanship dari setiap koleksi. Tujuannya adalah menciptakan arahan styling yang menyatu, terasa elegan, natural, dan selaras dengan identitas brand yang sudah ada.'
+    },
+    briefP2:{
+      en:'The focus was on presenting each product with clarity while creating a sense of atmosphere, balance and understated luxury throughout the catalogue.',
+      fr:'L’accent a été mis sur la présentation de chaque produit avec clarté, tout en créant une atmosphère, un équilibre et un luxe discret tout au long du catalogue.',
+      id:'Fokusnya adalah menampilkan setiap produk dengan jelas sambil menciptakan suasana, keseimbangan, dan kemewahan yang understated di seluruh katalog.'
+    },
+    workP1:{
+      en:'I developed the catalogue styling direction, carefully considering product placement, composition, scale and visual rhythm across each scene. Every arrangement was designed to showcase the furniture naturally while maintaining a consistent and elevated aesthetic.',
+      fr:'J’ai développé la direction de stylisme du catalogue, en portant une attention particulière au placement des produits, à la composition, à l’échelle et au rythme visuel de chaque scène. Chaque mise en scène a été conçue pour révéler le mobilier de façon naturelle tout en maintenant une esthétique cohérente et élevée.',
+      id:'Saya mengembangkan arahan styling katalog, dengan mempertimbangkan penempatan produk, komposisi, skala, dan ritme visual pada setiap scene secara cermat. Setiap penataan dirancang untuk menampilkan furnitur secara natural sambil menjaga estetika yang konsisten dan elevated.'
+    },
+    workP2:{
+      en:'Attention was given to the relationship between furniture, accessories, textures and surrounding space, creating imagery that felt considered, inviting and visually cohesive across the full catalogue.',
+      fr:'Une attention particulière a été portée à la relation entre le mobilier, les accessoires, les textures et l’espace environnant, créant des images à la fois soignées, invitantes et visuellement cohérentes sur l’ensemble du catalogue.',
+      id:'Perhatian khusus diberikan pada hubungan antara furnitur, aksesori, tekstur, dan ruang di sekitarnya, menciptakan visual yang terasa considered, mengundang, dan menyatu secara visual di seluruh katalog.'
+    },
+    deliverables:{
+      en:[['Catalogue Styling','Visual Direction'],['Product Styling','Furniture Arrangement'],['Set Styling','Accessories & Composition'],['Image Curation','Visual Consistency'],['Styling Guidelines','Catalogue Continuity']],
+      fr:[['Stylisme de catalogue','Direction visuelle'],['Stylisme produit','Agencement du mobilier'],['Mise en scène','Accessoires et composition'],['Curation d’images','Cohérence visuelle'],['Lignes directrices de stylisme','Continuité du catalogue']],
+      id:[['Styling Katalog','Arahan Visual'],['Styling Produk','Penataan Furnitur'],['Set Styling','Aksesori & Komposisi'],['Kurasi Gambar','Konsistensi Visual'],['Panduan Styling','Kontinuitas Katalog']]
+    }
+  }},
+  'kabann-living':          {num:'05', client:'Kabann Living',          service:'Content Production & Social Media', year:'2025', custom:{
+    role:{en:'Visual Designer & Social Media Manager', fr:'Designer visuel & Responsable réseaux sociaux', id:'Desainer Visual & Manajer Media Sosial'},
+    briefP1:{
+      en:'Kabann Living required a consistent visual presence across both photography and social media to showcase its furniture collections in a refined and contemporary way. The objective was to create imagery that highlighted craftsmanship and lifestyle while maintaining a cohesive brand experience across every digital touchpoint.',
+      fr:'Kabann Living avait besoin d’une présence visuelle cohérente à la fois en photographie et sur les réseaux sociaux, afin de présenter ses collections de mobilier de manière raffinée et contemporaine. L’objectif était de créer des visuels mettant en valeur le savoir-faire et le style de vie, tout en maintenant une expérience de marque cohérente sur chaque point de contact digital.',
+      id:'Kabann Living membutuhkan kehadiran visual yang konsisten baik dalam fotografi maupun media sosial untuk menampilkan koleksi furniturnya dengan cara yang elegan dan kontemporer. Tujuannya adalah menciptakan visual yang menonjolkan craftsmanship dan lifestyle sambil menjaga pengalaman brand yang menyatu di setiap digital touchpoint.'
+    },
+    briefP2:{
+      en:'The project combined product styling, photography and content planning to ensure the brand communicated with clarity, consistency and a strong visual identity.',
+      fr:'Le projet a associé stylisme produit, photographie et planification de contenu afin que la marque communique avec clarté, cohérence et une identité visuelle forte.',
+      id:'Proyek ini menggabungkan styling produk, fotografi, dan perencanaan konten untuk memastikan brand berkomunikasi dengan jelas, konsisten, dan identitas visual yang kuat.'
+    },
+    workP1:{
+      en:'I managed the visual production for Kabann Living, including product styling, photography, image retouching and ongoing social media content. Every photograph was carefully art directed to present the furniture naturally while emphasising texture, proportion and material quality.',
+      fr:'J’ai géré la production visuelle de Kabann Living, incluant le stylisme produit, la photographie, la retouche d’image et le contenu social continu. Chaque photographie a été soigneusement dirigée pour présenter le mobilier de façon naturelle tout en mettant en valeur la texture, les proportions et la qualité des matériaux.',
+      id:'Saya mengelola produksi visual untuk Kabann Living, termasuk styling produk, fotografi, retouching gambar, dan konten media sosial yang berkelanjutan. Setiap foto diarahkan dengan cermat untuk menampilkan furnitur secara natural sambil menonjolkan tekstur, proporsi, dan kualitas material.'
+    },
+    workP2:{
+      en:'Alongside content production, I planned Instagram grid layouts and designed social media assets that maintained a balanced and cohesive feed. The result was a unified visual language that strengthened the brand’s online presence while supporting marketing campaigns and product launches.',
+      fr:'En parallèle de la production de contenu, j’ai planifié les grilles Instagram et conçu des supports pour les réseaux sociaux garantissant un feed équilibré et cohérent. Le résultat est un langage visuel unifié qui a renforcé la présence en ligne de la marque tout en soutenant ses campagnes marketing et lancements de produits.',
+      id:'Selain produksi konten, saya merencanakan tata letak grid Instagram dan mendesain aset media sosial yang menjaga feed tetap seimbang dan menyatu. Hasilnya adalah bahasa visual yang unified, memperkuat kehadiran online brand sekaligus mendukung kampanye marketing dan peluncuran produk.'
+    },
+    deliverables:{
+      en:[['Product Photography','Photography & Retouching'],['Product Styling','Art Direction & Styling'],['Image Editing','Colour & Final Retouch'],['Social Media','Content Design'],['Instagram Grid','Feed Planning'],['Content Management','Campaign Assets']],
+      fr:[['Photographie produit','Photographie & Retouche'],['Stylisme produit','Direction artistique & Stylisme'],['Retouche d’image','Couleur & Retouche finale'],['Réseaux sociaux','Design de contenu'],['Grille Instagram','Planification du feed'],['Gestion de contenu','Supports de campagne']],
+      id:[['Fotografi Produk','Fotografi & Retouching'],['Styling Produk','Arahan Visual & Styling'],['Editing Gambar','Warna & Retouch Akhir'],['Media Sosial','Desain Konten'],['Grid Instagram','Perencanaan Feed'],['Manajemen Konten','Aset Kampanye']]
+    }
+  }},
+  'mademoiselle-kelapa':    {num:'06', client:'Mademoiselle Kelapa',    service:'Content Production & Social Media', year:'2024', custom:{
+    role:{en:'Visual Designer & Social Media Manager', fr:'Designer visuel & Responsable réseaux sociaux', id:'Desainer Visual & Manajer Media Sosial'},
+    briefP1:{
+      en:'Mademoiselle Kelapa required a cohesive visual identity across photography and social media to showcase its natural skincare products with elegance and authenticity. The objective was to create content that reflected the brand’s calm, botanical aesthetic while maintaining consistency across every digital touchpoint.',
+      fr:'Mademoiselle Kelapa avait besoin d’une identité visuelle cohérente en photographie et sur les réseaux sociaux, afin de présenter ses produits de soin naturels avec élégance et authenticité. L’objectif était de créer un contenu reflétant l’esthétique apaisante et botanique de la marque, tout en maintenant une cohérence sur chaque point de contact digital.',
+      id:'Mademoiselle Kelapa membutuhkan identitas visual yang menyatu di fotografi dan media sosial untuk menampilkan produk skincare alaminya dengan elegan dan autentik. Tujuannya adalah menciptakan konten yang mencerminkan estetika brand yang tenang dan botanical, sambil menjaga konsistensi di setiap digital touchpoint.'
+    },
+    briefP2:{
+      en:'The project combined product styling, photography and content planning to build a recognisable visual presence that strengthened the brand’s communication and customer experience.',
+      fr:'Le projet a associé stylisme produit, photographie et planification de contenu afin de construire une présence visuelle reconnaissable, renforçant la communication de la marque et l’expérience client.',
+      id:'Proyek ini menggabungkan styling produk, fotografi, dan perencanaan konten untuk membangun kehadiran visual yang mudah dikenali, memperkuat komunikasi brand dan pengalaman pelanggan.'
+    },
+    workP1:{
+      en:'I managed the visual production for Mademoiselle Kelapa, including product styling, photography, image retouching and ongoing social media content. Each image was carefully art directed to highlight the products through clean compositions, natural textures and soft, considered lighting.',
+      fr:'J’ai géré la production visuelle de Mademoiselle Kelapa, incluant le stylisme produit, la photographie, la retouche d’image et le contenu social continu. Chaque image a été soigneusement dirigée pour mettre en valeur les produits à travers des compositions épurées, des textures naturelles et une lumière douce et réfléchie.',
+      id:'Saya mengelola produksi visual untuk Mademoiselle Kelapa, termasuk styling produk, fotografi, retouching gambar, dan konten media sosial yang berkelanjutan. Setiap gambar diarahkan dengan cermat untuk menonjolkan produk melalui komposisi yang bersih, tekstur natural, dan pencahayaan yang lembut dan considered.'
+    },
+    workP2:{
+      en:'In addition to content production, I planned Instagram grid layouts and designed social media assets that maintained a cohesive visual rhythm across the feed. The result was a consistent brand presence that supported product launches, campaigns and day-to-day marketing communications.',
+      fr:'En complément de la production de contenu, j’ai planifié les grilles Instagram et conçu des supports pour les réseaux sociaux garantissant un rythme visuel cohérent sur le feed. Le résultat est une présence de marque constante, soutenant les lancements de produits, les campagnes et la communication marketing au quotidien.',
+      id:'Selain produksi konten, saya merencanakan tata letak grid Instagram dan mendesain aset media sosial yang menjaga ritme visual tetap menyatu di seluruh feed. Hasilnya adalah kehadiran brand yang konsisten, mendukung peluncuran produk, kampanye, dan komunikasi marketing sehari-hari.'
+    },
+    deliverables:{
+      en:[['Product Photography','Photography & Retouching'],['Product Styling','Art Direction & Styling'],['Image Editing','Colour & Final Retouch'],['Social Media','Content Design'],['Instagram Grid','Feed Planning'],['Content Management','Campaign Assets']],
+      fr:[['Photographie produit','Photographie & Retouche'],['Stylisme produit','Direction artistique & Stylisme'],['Retouche d’image','Couleur & Retouche finale'],['Réseaux sociaux','Design de contenu'],['Grille Instagram','Planification du feed'],['Gestion de contenu','Supports de campagne']],
+      id:[['Fotografi Produk','Fotografi & Retouching'],['Styling Produk','Arahan Visual & Styling'],['Editing Gambar','Warna & Retouch Akhir'],['Media Sosial','Desain Konten'],['Grid Instagram','Perencanaan Feed'],['Manajemen Konten','Aset Kampanye']]
+    }
+  }},
+  'sunrise-paradise':       {num:'07', client:'Sunrise Paradise Wellness Resort', service:'Content Production & Social Media', year:'2024', custom:{
+    role:{en:'Visual Designer & Social Media Manager', fr:'Designer visuel & Responsable réseaux sociaux', id:'Desainer Visual & Manajer Media Sosial'},
+    briefP1:{
+      en:'Sunrise Paradise Wellness Resort required a cohesive visual presence across photography and social media that reflected the calm, restorative atmosphere of the resort. The objective was to create content that communicated the experience of the property, from its surroundings and interiors to its wellness offering, while maintaining a polished and recognisable digital identity.',
+      fr:'Sunrise Paradise Wellness Resort avait besoin d’une présence visuelle cohérente en photographie et sur les réseaux sociaux, reflétant l’atmosphère calme et ressourçante du resort. L’objectif était de créer un contenu communiquant l’expérience de la propriété, de son environnement et ses intérieurs jusqu’à son offre bien-être, tout en maintenant une identité digitale soignée et reconnaissable.',
+      id:'Sunrise Paradise Wellness Resort membutuhkan kehadiran visual yang menyatu di fotografi dan media sosial, mencerminkan suasana resort yang tenang dan restoratif. Tujuannya adalah menciptakan konten yang mengomunikasikan pengalaman properti, mulai dari lingkungan dan interiornya hingga penawaran wellness-nya, sambil menjaga identitas digital yang polished dan mudah dikenali.'
+    },
+    briefP2:{
+      en:'The project combined photography, visual styling and content planning to present the resort as an inviting destination for rest, wellbeing and meaningful escape.',
+      fr:'Le projet a associé photographie, stylisme visuel et planification de contenu pour présenter le resort comme une destination invitante, propice au repos, au bien-être et à une véritable évasion.',
+      id:'Proyek ini menggabungkan fotografi, visual styling, dan perencanaan konten untuk menghadirkan resort sebagai destinasi yang mengundang untuk istirahat, kesejahteraan, dan pelarian yang bermakna.'
+    },
+    workP1:{
+      en:'I managed the visual production for Sunrise Paradise Wellness Resort, including photography, styling, image editing and ongoing social media content. Each image was carefully composed to capture the atmosphere of the property while highlighting its spaces, details and natural setting.',
+      fr:'J’ai géré la production visuelle de Sunrise Paradise Wellness Resort, incluant la photographie, le stylisme, l’édition d’image et le contenu social continu. Chaque image a été soigneusement composée pour capturer l’atmosphère de la propriété tout en mettant en valeur ses espaces, ses détails et son cadre naturel.',
+      id:'Saya mengelola produksi visual untuk Sunrise Paradise Wellness Resort, termasuk fotografi, styling, editing gambar, dan konten media sosial yang berkelanjutan. Setiap gambar disusun dengan cermat untuk menangkap suasana properti sambil menonjolkan ruang, detail, dan setting alaminya.'
+    },
+    workP2:{
+      en:'Alongside content production, I planned Instagram grid layouts and designed social media assets to create a balanced and cohesive feed. The result was a consistent visual language that strengthened the resort’s online presence and supported ongoing marketing, campaigns and guest communication.',
+      fr:'En parallèle de la production de contenu, j’ai planifié les grilles Instagram et conçu des supports pour les réseaux sociaux afin de créer un feed équilibré et cohérent. Le résultat est un langage visuel constant qui a renforcé la présence en ligne du resort et soutenu le marketing, les campagnes et la communication avec les clients.',
+      id:'Selain produksi konten, saya merencanakan tata letak grid Instagram dan mendesain aset media sosial untuk menciptakan feed yang seimbang dan menyatu. Hasilnya adalah bahasa visual yang konsisten, memperkuat kehadiran online resort serta mendukung marketing, kampanye, dan komunikasi dengan tamu secara berkelanjutan.'
+    },
+    deliverables:{
+      en:[['Property Photography','Photography & Retouching'],['Visual Styling','Spaces & Details'],['Image Editing','Colour & Final Retouch'],['Social Media','Content Design'],['Instagram Grid','Feed Planning'],['Content Management','Campaign Assets']],
+      fr:[['Photographie de la propriété','Photographie & Retouche'],['Stylisme visuel','Espaces & Détails'],['Retouche d’image','Couleur & Retouche finale'],['Réseaux sociaux','Design de contenu'],['Grille Instagram','Planification du feed'],['Gestion de contenu','Supports de campagne']],
+      id:[['Fotografi Properti','Fotografi & Retouching'],['Visual Styling','Ruang & Detail'],['Editing Gambar','Warna & Retouch Akhir'],['Media Sosial','Desain Konten'],['Grid Instagram','Perencanaan Feed'],['Manajemen Konten','Aset Kampanye']]
+    }
+  }}
 };
 var ORDER = ['orville-essential','arhaus','soo-santai','les-jardins','kabann-living','mademoiselle-kelapa','sunrise-paradise'];
 
@@ -1142,6 +1329,15 @@ function caseHTML(slug){
   var nxtSlug = ORDER[nxtIdx];
   var nxtFp = FEATURED[nxtIdx];
   var nxtTitle = (nxtFp.title[currentLang] || nxtFp.title.en).replace('<br>', ' ');
+  var cu = c.custom;
+  function pick(field, fallback){ return cu && cu[field] ? (cu[field][currentLang] || cu[field].en) : fallback; }
+  var role = pick('role', L.heroEyebrow);
+  var briefP1 = pick('briefP1', L.caseBriefP1);
+  var briefP2 = pick('briefP2', L.caseBriefP2);
+  var workP1 = pick('workP1', L.caseWorkP1);
+  var workP2 = cu && cu.workP2 ? '<p class="lede">'+(cu.workP2[currentLang] || cu.workP2.en)+'</p>' : '';
+  var delivList = (cu && cu.deliverables) ? (cu.deliverables[currentLang] || cu.deliverables.en) : [[L.delivIdentity,L.delivIdentityV],[L.delivArt,L.delivArtV],[L.delivLayout,L.delivLayoutV],[L.delivGuide,L.delivGuideV]];
+  var delivHTML = delivList.map(function(d){ return '<li><span>'+d[0]+'</span><span>'+d[1]+'</span></li>'; }).join('');
   return ''+
   '<section class="case-hero">'+
     '<a class="case-back" href="/work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg> '+L.backPortfolio+'</a>'+
@@ -1153,21 +1349,19 @@ function caseHTML(slug){
     '<div class="case-fact"><span class="eyebrow">'+L.caseClient+'</span><p>'+c.client+'</p></div>'+
     '<div class="case-fact"><span class="eyebrow">'+L.caseService+'</span><p>'+c.service+'</p></div>'+
     '<div class="case-fact"><span class="eyebrow">'+L.caseYear+'</span><p>'+c.year+'</p></div>'+
-    '<div class="case-fact"><span class="eyebrow">'+L.caseRole+'</span><p>'+L.heroEyebrow+'</p></div>'+
+    '<div class="case-fact"><span class="eyebrow">'+L.caseRole+'</span><p>'+role+'</p></div>'+
   '</div>'+
   '<section class="case-body">'+
     '<div>'+
       '<h2>'+L.caseBriefTitle+'</h2>'+
-      '<p class="lede">'+L.caseBriefP1+'</p>'+
-      '<p class="lede">'+L.caseBriefP2+'</p>'+
+      '<p class="lede">'+briefP1+'</p>'+
+      '<p class="lede">'+briefP2+'</p>'+
       '<h2 style="margin-top:1.6em">'+L.caseWorkTitle+'</h2>'+
-      '<p class="lede">'+L.caseWorkP1+'</p>'+
+      '<p class="lede">'+workP1+'</p>'+
+      workP2+
     '</div>'+
     '<aside class="case-side"><span class="eyebrow">'+L.caseDeliverables+'</span><ul>'+
-      '<li><span>'+L.delivIdentity+'</span><span>'+L.delivIdentityV+'</span></li>'+
-      '<li><span>'+L.delivArt+'</span><span>'+L.delivArtV+'</span></li>'+
-      '<li><span>'+L.delivLayout+'</span><span>'+L.delivLayoutV+'</span></li>'+
-      '<li><span>'+L.delivGuide+'</span><span>'+L.delivGuideV+'</span></li>'+
+      delivHTML+
     '</ul></aside>'+
   '</section>'+
   '<section class="case-gallery"><span class="eyebrow">'+L.selectedWork+'</span><div class="gallery-grid">'+
