@@ -22,6 +22,22 @@
   }
 })();
 </script>
+<script>
+(function(){
+  // basic content protection: block right-click, image drag/save, and text selection shortcuts
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  document.addEventListener('selectstart', function(e){
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    e.preventDefault();
+  });
+  document.addEventListener('keydown', function(e){
+    var k = e.key ? e.key.toLowerCase() : '';
+    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'u' || k === 'p')) e.preventDefault();
+  });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ornella — Visual Designer</title>
 <meta name="description" content="Ornella — visual designer. Brand identity, product styling and graphic design that help brands look sharp and sell with style.">
@@ -69,6 +85,11 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--ink);color:var(--ivory)}
 :focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+
+/* ---- content protection ---- */
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}
+img,.ph{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 
 /* ---- shared type ---- */
 .eyebrow{
@@ -464,7 +485,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .about__photo{width:min(320px,70vw)}
   .about__body{text-align:left}
   }
-@media (max-width:720px){
+@media (max-width:1024px){
   .nav{padding:14px var(--pad)}
   .brand__logo{height:48px}
   .nav__links,.nav__cta .btn{display:none}
