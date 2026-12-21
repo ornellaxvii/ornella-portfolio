@@ -311,7 +311,7 @@ gateForm.addEventListener('submit',async e=>{
  const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},key,bytes(packed)),n=new DataView(buf).getUint32(0),r=JSON.parse(new TextDecoder().decode(buf.slice(4,4+n))),split=4+n+r.photoSize;
  r.photos[0].src=URL.createObjectURL(new Blob([buf.slice(4+n,split)],{type:'image/jpeg'}));r.clips[0].src=URL.createObjectURL(new Blob([buf.slice(split)],{type:'video/mp4'}));
  try{const x=localStorage.getItem(ackKey);if(x&&Number.isFinite(Date.parse(x)))r.approvedAt=x}catch{}
- visits.splice(0,visits.length,r);password.value='';gate.hidden=true;document.body.classList.remove('villa-locked');applyReportLanguage();show(r.id);
+ visits.splice(0,visits.length,r);$('#export-all').disabled=!visits.length;password.value='';gate.hidden=true;document.body.classList.remove('villa-locked');applyReportLanguage();show(r.id);
  }catch{gateNote.textContent='That password did not match.';}finally{button.disabled=false;}
 });
 initVillaDownloads();renderApproval();
