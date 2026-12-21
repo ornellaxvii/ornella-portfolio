@@ -44,7 +44,7 @@ function renderChecklist(d,r){
  const other=(d.findings??[]).filter(t=>!linked.has(t));if(other.length){const list=mk('ul',null,'checklist-extra-findings');for(const t of other)list.append(mk('li',t));r.append(list);}
 }
 function show(id){const d=visits.find(x=>x.id===id),r=$('#report');r.hidden=false;r.replaceChildren();const stable=(label,body)=>r.append(mk('h3',label),mk('p',body));const title=mk('h2',d?.title||'No visits yet');title.id='day-title';if(d)r.append(mk('span',d.date||d.label,'tag'));r.append(title);if(!d){r.append(mk('p','Completed visit reports will appear here.'));return}
-renderChecklist(d,r);stable('Follow-up',d.next||'None recorded.');r.append(mk('h3','Photos'));
+renderChecklist(d,r);r.append(mk('h3','Note'));const actions=(Array.isArray(d.notes)?d.notes:[d.next]).filter(x=>typeof x==='string'&&x.trim());if(actions.length){const notes=mk('ul');for(const text of actions)notes.append(mk('li',text));r.append(notes);}else r.append(mk('p','None recorded.','soft'));r.append(mk('h3','Photos'));
 if(!d.photos?.length)r.append(mk('p','No photo attached.','soft'));
 for(const p of d.photos??[]){try{const url=new URL(p.src,location.href);if(url.origin!==location.origin&&url.protocol!=='https:')continue;const figure=mk('figure'),img=mk('img'),caption=mk('figcaption',p.label);img.src=url.href;img.alt=p.label;figure.append(img,caption);if(p.source&&p.credit){const url=new URL(p.source);if(url.protocol==='https:'){const credit=mk('a',p.credit);credit.href=url.href;caption.append(mk('span',' · '),credit);}}r.append(figure);}catch{}}
 r.append(mk('h3','Videos'));if(!d.clips?.length)r.append(mk('p','No video attached.','soft'));
