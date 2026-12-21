@@ -23,7 +23,9 @@
 
 .report-downloads{margin:1rem 0 1.35rem;padding:clamp(1rem,3vw,1.7rem);background:var(--ivory-2);border:1px solid var(--hair);color:var(--ink);letter-spacing:normal;text-transform:none}.report-downloads h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:0 0 .8rem}.report-download-actions{display:flex;flex-wrap:wrap;gap:.65rem}.report-download-actions button{display:inline-flex;align-items:center;justify-content:flex-start;gap:.55rem;text-align:left;border:1px solid var(--hair);border-radius:0;background:var(--ivory);padding:.45rem .8rem;min-height:44px}.report-download-actions button:disabled{opacity:.58;cursor:default}.report-download-actions button:not(:disabled):hover{border-color:var(--gold)}.report-download-actions svg{width:19px;height:19px;flex:none;color:#405845}#export-message{margin:.6rem 0 0}@media(max-width:500px){.report-download-actions button{width:100%}}
 .report-media-option{display:flex;align-items:center;gap:.55rem;min-height:38px;width:fit-content;margin:0 0 .45rem;cursor:pointer}.report-media-option input{inline-size:1.05rem;block-size:1.05rem;margin:0;accent-color:var(--ink)}
-</style></head><body><header><div class="mast"><img width="100" height="72" src="https://villa-field-notes.ornella7.chatgpt.site/atelier-ornella-mark.png" alt="Atelier Ornella"><span>Property journal</span></div><div class="hero"><div class="eyebrow">Ornella Reports</div><h1>Villa Julien</h1><p class="soft" id="sample">Demo only · No real inspection records</p></div></header><main><section class="box" aria-label="Visit navigation"><div id="graph"><svg id="edges" aria-hidden="true"></svg><div id="dots"></div></div><div id="list" class="date-list" hidden></div><div class="view" aria-label="Choose a view"><button id="g" aria-pressed="true">Visit List</button></div></section><article class="box note" id="report" aria-labelledby="day-title" hidden></article></main><div class="screen" id="announced" aria-live="polite"></div><footer><section class="report-downloads" aria-labelledby="report-download-title"><h2 id="report-download-title">Download reports</h2><label class="report-media-option"><input id="export-media" type="checkbox"> Include photos and videos (.zip)</label><div class="report-download-actions"><button type="button" id="export-visit" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11l5 5v13H4z M15 3v5h5 M7.5 11l5 7m0-7-5 7m8-6h2m-2 3h2m-2 3h2"/></svg><span id="export-visit-label">Download selected visit (.xlsx)</span></button><button type="button" id="export-all"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11l5 5v13H4z M15 3v5h5 M7.5 11l5 7m0-7-5 7m8-6h2m-2 3h2m-2 3h2"/></svg><span id="export-all-label">Download all visits (.xlsx)</span></button></div><p id="export-message" hidden role="status"></p></section>Atelier Ornella · WITA (UTC+8)</footer>
+
+#visit-sidebar{min-width:0}#visit-sidebar .report-downloads{margin:1rem 0 0}footer .report-downloads{margin:1rem 0 1.35rem}
+</style></head><body><header><div class="mast"><img width="100" height="72" src="https://villa-field-notes.ornella7.chatgpt.site/atelier-ornella-mark.png" alt="Atelier Ornella"><span>Property journal</span></div><div class="hero"><div class="eyebrow">Ornella Reports</div><h1>Villa Julien</h1><p class="soft" id="sample">Demo only · No real inspection records</p></div></header><main><div id="visit-sidebar"><section class="box" aria-label="Visit navigation"><div id="graph"><svg id="edges" aria-hidden="true"></svg><div id="dots"></div></div><div id="list" class="date-list" hidden></div><div class="view" aria-label="Choose a view"><button id="g" aria-pressed="true">Visit List</button></div></section><section class="report-downloads" aria-labelledby="report-download-title"><h2 id="report-download-title">Download reports</h2><div class="report-download-actions"><button type="button" id="export-all"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11l5 5v13H4z M15 3v5h5 M7.5 11l5 7m0-7-5 7m8-6h2m-2 3h2m-2 3h2"/></svg><span id="export-all-label">Download all visits (.xlsx)</span></button></div><p id="export-message" hidden role="status"></p></section></div><article class="box note" id="report" aria-labelledby="day-title" hidden></article></main><div class="screen" id="announced" aria-live="polite"></div><footer id="report-footer">Atelier Ornella · WITA (UTC+8)</footer>
 <script id="visits" type="application/json">[{"id":"sample-1","isSample":true,"date":"2026-12-26","label":"26 December 2026","title":"Summary","summary":"Needs attention. Both garden drains were clear, but the outdoor shower drained slowly. The rest of the villa wasn’t checked in this sample.","findings":["09:15 · Garden drains · Clear of leaves and plastic","09:24 · Outdoor shower · Slow drainage after testing"],"next":"Ask maintenance to check the outdoor shower drain.","clips":[{"label":"Sample video · demo slate, not villa footage","src":"https://villa-field-notes.ornella7.chatgpt.site/demo.mp4"}],"photos":[{"label":"Sample drain photo · not taken at Villa Julien","src":"https://villa-field-notes.ornella7.chatgpt.site/sample-drain.jpg","credit":"Daderot / Wikimedia Commons (CC0)","source":"https://commons.wikimedia.org/wiki/File:Round_drain,_well_made_-_Cambridge,_MA_-_DSC04751.jpg"}]}]</script>
 <script>
 'use strict';
@@ -48,7 +50,7 @@ function renderChecklist(d,r){
  for(const [room,items] of inspectionGroups){const group=mk('fieldset',null,'checklist-group');group.append(mk('legend',room));for(const [key,label] of items){const row=mk('label',null,'checklist-row'),body=mk('span',label),box=mk('input');box.type='checkbox';box.checked=checks.has(key);box.addEventListener('change',()=>{if(box.checked)checks.add(key);else checks.delete(key);});if(notes.has(key))body.append(mk('small',notes.get(key)));row.append(body,box);group.append(row);}r.append(group);}
  const other=(d.findings??[]).filter(t=>!linked.has(t));if(other.length){const list=mk('ul',null,'checklist-extra-findings');for(const t of other)list.append(mk('li',t));r.append(list);}
 }
-function show(id){const d=visits.find(x=>x.id===id),r=$('#report');setExportVisit(d);r.hidden=false;r.replaceChildren();const stable=(label,body)=>r.append(mk('h3',label),mk('p',body));const title=mk('h2',d?.title||'No visits yet');title.id='day-title';if(d)r.append(mk('span',d.isSample?d.label:(d.date||d.label),'tag'));r.append(title);if(!d){r.append(mk('p','Completed visit reports will appear here.'));return}
+function show(id){const d=visits.find(x=>x.id===id),r=$('#report');r.hidden=false;r.replaceChildren();const stable=(label,body)=>r.append(mk('h3',label),mk('p',body));const title=mk('h2',d?.title||'No visits yet');title.id='day-title';if(d)r.append(mk('span',d.isSample?d.label:(d.date||d.label),'tag'));r.append(title);if(!d){r.append(mk('p','Completed visit reports will appear here.'));return}
 r.append(mk('p',d.summary||'No summary recorded for this visit.','report-callout'));renderChecklist(d,r);r.append(mk('h3','Note'));const actions=(Array.isArray(d.notes)?d.notes:[d.next]).filter(x=>typeof x==='string'&&x.trim());const noteBox=mk('div',null,'report-callout');if(actions.length){const notes=mk('ul');for(const text of actions)notes.append(mk('li',text));noteBox.append(notes);}else noteBox.append(mk('p','None recorded.','soft'));r.append(noteBox);r.append(mk('h3','Photos'));
 if(!d.photos?.length)r.append(mk('p','No photo attached.','soft'));
 for(const p of d.photos??[]){try{const url=new URL(p.src,location.href);if(url.origin!==location.origin&&url.protocol!=='https:')continue;const figure=mk('figure'),img=mk('img'),caption=mk('figcaption',p.label);img.src=url.href;img.alt=p.label;figure.append(img,caption);if(p.source&&p.credit){const url=new URL(p.source);if(url.protocol==='https:'){const credit=mk('a',p.credit);credit.href=url.href;caption.append(mk('span',' · '),credit);}}r.append(figure);}catch{}}
@@ -77,7 +79,6 @@ function build(){
 function modeTo(m){$('#graph').hidden=m!=='graph';$('#list').hidden=m!=='list';$('#g').setAttribute('aria-pressed',String(m==='graph'))}
 
 // Each workbook is made from the published visits, not the viewer's temporary ticks.
-let exportVisitId='';
 const exportType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const xmlHead='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 const sheetNS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
@@ -85,7 +86,6 @@ const relNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships
 const pkgNS='http://schemas.openxmlformats.org/package/2006/relationships';
 const xEsc=s=>String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 function exportDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date??''))return d.label||'Undated';const ms=Date.parse(d.date+'T00:00:00Z');return Number.isFinite(ms)?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(ms):d.date;}
-function setExportVisit(d){exportVisitId=d?.id||'';$('#export-visit').disabled=!d;updateExportLabels();}
 function exportDateSerial(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date??''))return null;const ts=Date.parse(d.date+'T00:00:00Z');return Number.isFinite(ts)&&ts>=Date.UTC(1900,2,1)?ts/86400000+25569:null;}
 function exportSafeLink(src){try{if(!src)return '';const u=new URL(src,location.href);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
 function visitSheet(d){
@@ -132,39 +132,12 @@ function zipWorkbook(files,mime=exportType){
 }
 function downloadVilla(records,name){const message=$('#export-message');message.hidden=true;try{const blob=makeVillaWorkbook(records),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){message.textContent='Couldn’t prepare the Excel file. Try downloading one date at a time.';message.hidden=false;}}
 
-function updateExportLabels(){const d=visits.find(v=>v.id===exportVisitId),type=$('#export-media').checked?' (.zip)':' (.xlsx)';$('#export-visit-label').textContent=(d?'Download '+exportDate(d):'Download selected visit')+type;$('#export-all-label').textContent='Download all visits'+type;}
-function clickMediaDownload(url,n,external=false){const a=document.createElement('a');a.href=url;a.download=n;a.hidden=true;if(external){a.target='_self';a.rel='noopener';}document.body.append(a);a.click();a.remove();}
-async function downloadReport(records,excelName){
- if(!$('#export-media').checked){downloadVilla(records,excelName);return;}
- const zipName=excelName.replace(/\.xlsx$/,'-with-media.zip');
- if(records.length===1&&records[0].id==='sample-1'&&records[0].date==='2026-12-26'){
-  const sampleRoot='https://villa-field-notes.ornella7.chatgpt.site/downloads/';clickMediaDownload(sampleRoot+zipName,zipName,true);return;
- }
- const message=$('#export-message'),one=$('#export-visit'),all=$('#export-all'),toggle=$('#export-media');
- one.disabled=all.disabled=toggle.disabled=true;message.hidden=false;message.textContent='Preparing the Excel file, photos and videos…';
- try{
-  const files=Object.create(null);files[excelName]=new Uint8Array(await makeVillaWorkbook(records).arrayBuffer());let size=files[excelName].length;
-  const limit=96*1024*1024,extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/avif':'avif','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'};
-  for(const [j,d] of records.entries())for(const [folder,items] of [['Photos',d.photos],['Videos',d.clips]])for(const [k,item] of (items??[]).entries()){
-   const href=exportSafeLink(item.src);if(!href)throw Error('Unavailable attachment');
-   const response=await fetch(href,{credentials:'omit',signal:AbortSignal.timeout(45000)});
-   const mime=(response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase(), ext=extensions[mime];
-   if(!response.ok||!ext)throw Error('Unavailable attachment');
-   if(Number(response.headers.get('content-length'))>limit-size)throw Error('Media package too large');
-   const reader=response.body.getReader(),parts=[];let fileSize=0;while(true){const next=await reader.read();if(next.done)break;fileSize+=next.value.byteLength;size+=next.value.byteLength;if(size>limit){await reader.cancel();throw Error('Media package too large');}parts.push(next.value);}
-   const bytes=new Uint8Array(fileSize);let pos=0;for(const part of parts){bytes.set(part,pos);pos+=part.length;}
-   const folderDate=(/^\d{4}-\d{2}-\d{2}$/.test(d.date??'')?d.date:'Visit')+'-'+(j+1);files[folderDate+'/'+folder+'/'+folder.toLowerCase()+'-'+(k+1)+'.'+ext]=bytes;
-  }
-  const url=URL.createObjectURL(zipWorkbook(files,'application/zip'));clickMediaDownload(url,zipName);setTimeout(()=>URL.revokeObjectURL(url),30000);message.hidden=true;
- }catch(e){message.textContent=e.message==='Media package too large'?'The media is too large for one download. Try one date at a time or choose Excel only.':'A photo or video could not be included. You can still download the Excel file and open its media links.';}
- finally{one.disabled=!exportVisitId;all.disabled=!visits.length;toggle.disabled=false;}
-}
-
 function initVillaDownloads(){
- $('#export-all').disabled=!visits.length;$('#export-media').addEventListener('change',updateExportLabels);updateExportLabels();
- $('#export-visit').addEventListener('click',()=>{const d=visits.find(v=>v.id===exportVisitId);if(d)downloadReport([d],'Villa-Julien-'+(/^\d{4}-\d{2}-\d{2}$/.test(d.date??'')?d.date:'visit')+'.xlsx');});
- $('#export-all').addEventListener('click',()=>downloadReport([...visits].sort((a,b)=>String(b.date??'').localeCompare(String(a.date??''))),'Villa-Julien-All-Visits.xlsx'));
+ const compact=matchMedia('(max-width: 740px)'),controls=document.querySelector('.report-downloads');
+ const positionDownloads=()=>{if(compact.matches)$('#report-footer').prepend(controls);else $('#visit-sidebar').append(controls);};
+ positionDownloads();compact.addEventListener('change',positionDownloads);
+ const all=$('#export-all');all.disabled=!visits.length;
+ all.addEventListener('click',()=>downloadVilla([...visits].sort((a,b)=>String(b.date??'').localeCompare(String(a.date??''))),'Villa-Julien-All-Visits.xlsx'));
 }
-
 $('#g').addEventListener('click',()=>modeTo('graph'));build();initVillaDownloads();
 </script></body></html>
