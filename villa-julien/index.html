@@ -35,7 +35,7 @@ const inspectionGroups=[
 ];
 const localChecks=new Map();
 function renderChecklist(d,r){
- r.append(mk('h3','Checklist and findings'));
+ r.append(mk('h3','Checklist'));
  const notes=new Map(), linked=new Set();
  if(d.id==='sample-1'){for(const t of d.findings??[]){const key=t.includes('Garden drains')?'garden-drains':t.includes('Outdoor shower')?'outdoor-shower':null;if(key){notes.set(key,t);linked.add(t);}}}
  if(!localChecks.has(d.id))localChecks.set(d.id,new Set(d.checked??(d.id==='sample-1'?[...notes.keys()]:[])));
