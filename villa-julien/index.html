@@ -25,7 +25,9 @@
 .report-media-option{display:flex;align-items:center;gap:.55rem;min-height:38px;width:fit-content;margin:0 0 .45rem;cursor:pointer}.report-media-option input{inline-size:1.05rem;block-size:1.05rem;margin:0;accent-color:var(--ink)}
 
 #visit-sidebar{min-width:0}#visit-sidebar .report-downloads{margin:1rem 0 0}footer .report-downloads{margin:1rem 0 1.35rem}
-</style></head><body><header><div class="mast"><img width="100" height="72" src="https://villa-field-notes.ornella7.chatgpt.site/atelier-ornella-mark.png" alt="Atelier Ornella"><span>Property journal</span></div><div class="hero"><div class="eyebrow">Ornella Reports</div><h1>Villa Julien</h1><p class="soft" id="sample">Demo only · No real inspection records</p></div></header><main><div id="visit-sidebar"><section class="box" aria-label="Visit navigation"><div id="graph"><svg id="edges" aria-hidden="true"></svg><div id="dots"></div></div><div id="list" class="date-list" hidden></div><div class="view" aria-label="Choose a view"><button id="g" aria-pressed="true">Visit List</button></div></section><section class="report-downloads" aria-labelledby="report-download-title"><h2 id="report-download-title">Download reports</h2><div class="report-download-actions"><button type="button" id="export-all"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11l5 5v13H4z M15 3v5h5 M7.5 11l5 7m0-7-5 7m8-6h2m-2 3h2m-2 3h2"/></svg><span id="export-all-label">Download all visits (.xlsx)</span></button></div><p id="export-message" hidden role="status"></p></section></div><article class="box note" id="report" aria-labelledby="day-title" hidden></article></main><div class="screen" id="announced" aria-live="polite"></div><footer id="report-footer">Atelier Ornella · WITA (UTC+8)</footer>
+
+.report-checklist{border-block:1px solid var(--hair);margin:1.1rem 0 1.15rem}.report-checklist-toggle{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:50px;list-style:none;cursor:pointer;padding:.45rem .2rem;color:var(--ink)}.report-checklist-toggle::-webkit-details-marker{display:none}.report-checklist-toggle h3{margin:0}.report-checklist-toggle::after{content:"";display:block;width:.55rem;height:.55rem;margin-right:.2rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);flex:none}.report-checklist[open]>.report-checklist-toggle::after{transform:translateY(2px) rotate(225deg)}.report-checklist-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.report-checklist-body{padding-bottom:.85rem}
+</style></head><body><header><div class="mast"><img width="100" height="72" src="https://villa-field-notes.ornella7.chatgpt.site/atelier-ornella-mark.png" alt="Atelier Ornella"><span>Property journal</span></div><div class="hero"><div class="eyebrow">Ornella Reports</div><h1>Villa Julien</h1><p class="soft" id="sample">Demo only · No real inspection records</p></div></header><main><div id="visit-sidebar"><section class="box" aria-label="Visit navigation"><div id="graph"><svg id="edges" aria-hidden="true"></svg><div id="dots"></div></div><div id="list" class="date-list" hidden></div><div class="view" aria-label="Choose a view"><button id="g" aria-pressed="true">Visit List</button></div></section><section class="report-downloads" aria-labelledby="report-download-title"><h2 id="report-download-title">Download reports</h2><label class="report-media-option"><input id="export-media" type="checkbox"> Include photos and videos</label><div class="report-download-actions"><button type="button" id="export-all"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11l5 5v13H4z M15 3v5h5 M7.5 11l5 7m0-7-5 7m8-6h2m-2 3h2m-2 3h2"/></svg><span id="export-all-label">Download all visits (.xlsx)</span></button></div><p id="export-message" hidden role="status"></p></section></div><article class="box note" id="report" aria-labelledby="day-title" hidden></article></main><div class="screen" id="announced" aria-live="polite"></div><footer id="report-footer">Atelier Ornella · WITA (UTC+8)</footer>
 <script id="visits" type="application/json">[{"id":"sample-1","isSample":true,"date":"2026-12-26","label":"26 December 2026","title":"Summary","summary":"Needs attention. Both garden drains were clear, but the outdoor shower drained slowly. The rest of the villa wasn’t checked in this sample.","findings":["09:15 · Garden drains · Clear of leaves and plastic","09:24 · Outdoor shower · Slow drainage after testing"],"next":"Ask maintenance to check the outdoor shower drain.","clips":[{"label":"Sample video · demo slate, not villa footage","src":"https://villa-field-notes.ornella7.chatgpt.site/demo.mp4"}],"photos":[{"label":"Sample drain photo · not taken at Villa Julien","src":"https://villa-field-notes.ornella7.chatgpt.site/sample-drain.jpg","credit":"Daderot / Wikimedia Commons (CC0)","source":"https://commons.wikimedia.org/wiki/File:Round_drain,_well_made_-_Cambridge,_MA_-_DSC04751.jpg"}]}]</script>
 <script>
 'use strict';
@@ -42,7 +44,7 @@ const inspectionGroups=[
 ];
 const localChecks=new Map();
 function renderChecklist(d,r){
- r.append(mk('h3','Checklist'));
+ const fold=mk('details',null,'report-checklist');const title=mk('summary',null,'report-checklist-toggle');title.append(mk('h3','Checklist'));const body=mk('div',null,'report-checklist-body');fold.append(title,body);r.append(fold);r=body;
  const notes=new Map(), linked=new Set();
  if(d.id==='sample-1'){for(const t of d.findings??[]){const key=t.includes('Garden drains')?'garden-drains':t.includes('Outdoor shower')?'outdoor-shower':null;if(key){notes.set(key,t);linked.add(t);}}}
  if(!localChecks.has(d.id))localChecks.set(d.id,new Set(d.checked??(d.id==='sample-1'?[...notes.keys()]:[])));
@@ -132,12 +134,34 @@ function zipWorkbook(files,mime=exportType){
 }
 function downloadVilla(records,name){const message=$('#export-message');message.hidden=true;try{const blob=makeVillaWorkbook(records),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){message.textContent='Couldn’t prepare the Excel file. Try downloading one date at a time.';message.hidden=false;}}
 
+
+async function downloadAllVillaVisits(){
+ const records=[...visits].sort((a,b)=>String(b.date??'').localeCompare(String(a.date??''))),excelName='Villa-Julien-All-Visits.xlsx',zipName='Villa-Julien-All-Visits-with-media.zip';
+ if(!$('#export-media').checked){downloadVilla(records,excelName);return;}
+ if(records.length===1&&records[0].id==='sample-1'&&records[0].date==='2026-12-26'){
+  const a=document.createElement('a');a.href='https://villa-field-notes.ornella7.chatgpt.site/downloads/'+zipName;a.download=zipName;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove();return;
+ }
+ const status=$('#export-message'),all=$('#export-all'),toggle=$('#export-media');all.disabled=toggle.disabled=true;status.hidden=false;status.textContent='Preparing the photos and videos…';
+ try{
+  const contents=Object.create(null);contents[excelName]=new Uint8Array(await makeVillaWorkbook(records).arrayBuffer());let total=contents[excelName].byteLength;const cap=96*1024*1024;
+  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif','image/heic':'heic','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'};
+  for(const [i,d] of records.entries())for(const [kind,files] of [['Photos',d.photos],['Videos',d.clips]])for(const [j,file] of (files??[]).entries()){
+   const href=exportSafeLink(file.src);if(!href)throw Error('Media unavailable');const resp=await fetch(href,{credentials:'omit',signal:AbortSignal.timeout(45000)});const suffix=ext[(resp.headers.get('content-type')||'').split(';')[0].trim().toLowerCase()];
+   if(!resp.ok||!suffix||!resp.body)throw Error('Media unavailable');if(Number(resp.headers.get('content-length'))>cap-total)throw Error('Too large');
+   const reader=resp.body.getReader(),parts=[];let length=0;while(true){const x=await reader.read();if(x.done)break;length+=x.value.length;total+=x.value.length;if(total>cap){await reader.cancel();throw Error('Too large');}parts.push(x.value);}
+   const data=new Uint8Array(length);let at=0;for(const p of parts){data.set(p,at);at+=p.length;}const day=/^\d{4}-\d{2}-\d{2}$/.test(d.date??'')?d.date:'Undated';contents[day+'-'+(i+1)+'/'+kind+'/'+kind.toLowerCase()+'-'+(j+1)+'.'+suffix]=data;
+  }
+  const url=URL.createObjectURL(zipWorkbook(contents,'application/zip')),a=mk('a');a.href=url;a.download=zipName;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.hidden=true;
+ }catch(e){status.textContent=e.message==='Too large'?'The media bundle is too large. Untick the option to download the Excel file with links.':'A photo or video could not be included. Untick the option to download the Excel file with links.';}
+ finally{all.disabled=!visits.length;toggle.disabled=false;}
+}
+
 function initVillaDownloads(){
  const compact=matchMedia('(max-width: 740px)'),controls=document.querySelector('.report-downloads');
  const positionDownloads=()=>{if(compact.matches)$('#report-footer').prepend(controls);else $('#visit-sidebar').append(controls);};
  positionDownloads();compact.addEventListener('change',positionDownloads);
  const all=$('#export-all');all.disabled=!visits.length;
- all.addEventListener('click',()=>downloadVilla([...visits].sort((a,b)=>String(b.date??'').localeCompare(String(a.date??''))),'Villa-Julien-All-Visits.xlsx'));
+ const toggle=$('#export-media'),label=$('#export-all-label');toggle.checked=false;toggle.addEventListener('change',()=>{label.textContent=toggle.checked?'Download all visits (.zip)':'Download all visits (.xlsx)';$('#export-message').hidden=true;});all.addEventListener('click',downloadAllVillaVisits);
 }
 $('#g').addEventListener('click',()=>modeTo('graph'));build();initVillaDownloads();
 </script></body></html>
