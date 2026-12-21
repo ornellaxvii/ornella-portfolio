@@ -16,14 +16,35 @@
 .visit-dot[aria-pressed=true]{font-weight:500}
 .visit-dot:focus-visible{outline-offset:5px}
 @media(max-width:740px){#graph{min-height:248px}}
+
+.checklist-group{min-width:0;border:0;margin:0;padding:0}.checklist-group legend{padding:0;margin:1rem 0 .23rem;font-weight:500;font-size:.95rem}.checklist-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;min-height:44px;border-bottom:1px solid var(--hair);padding:.48rem 0;cursor:pointer}.checklist-row input{margin:0;inline-size:1.2rem;block-size:1.2rem;accent-color:var(--ink);justify-self:end}.checklist-row small{display:block;font-size:.875rem;color:var(--muted);margin-top:.2rem}.checklist-extra-findings{color:var(--muted);font-size:.875rem}
 </style></head><body><header><div class="mast"><img width="100" height="72" src="https://villa-field-notes.ornella7.chatgpt.site/atelier-ornella-mark.png" alt="Atelier Ornella"><span>Property journal</span></div><div class="hero"><div class="eyebrow">Ornella Reports</div><h1>Villa Julien</h1><p class="soft" id="sample">Sample visit · No real inspection records</p></div></header><main><section class="box" aria-label="Visit navigation"><div id="graph"><svg id="edges" aria-hidden="true"></svg><div id="dots"></div></div><div id="list" class="date-list" hidden></div><div class="view" aria-label="Choose a view"><button id="g" aria-pressed="true">Visit List</button></div></section><article class="box note" id="report" aria-labelledby="day-title" hidden></article></main><div class="screen" id="announced" aria-live="polite"></div><footer>Atelier Ornella · WITA (UTC+8)</footer>
 <script id="visits" type="application/json">[{"id":"sample-1","label":"Sample visit","title":"Outdoor drainage","summary":"Illustration: two garden drains were clear; the outdoor shower drained slowly.","findings":["09:15 · Garden drains · Clear of leaves and plastic","09:24 · Outdoor shower · Slow drainage after testing"],"next":"Ask maintenance to check the outdoor shower drain.","clips":[{"label":"Sample video · demo slate, not villa footage","src":"https://villa-field-notes.ornella7.chatgpt.site/demo.mp4"}],"photos":[{"label":"Sample drain photo · not taken at Villa Julien","src":"https://villa-field-notes.ornella7.chatgpt.site/sample-drain.jpg","credit":"Daderot / Wikimedia Commons (CC0)","source":"https://commons.wikimedia.org/wiki/File:Round_drain,_well_made_-_Cambridge,_MA_-_DSC04751.jpg"}]}]</script>
 <script>
 'use strict';
 const visits=JSON.parse(document.querySelector('#visits').textContent),$=s=>document.querySelector(s),svg='http://www.w3.org/2000/svg';
 const mk=(tag,t,cls)=>{const e=document.createElement(tag);if(t)e.textContent=t;if(cls)e.className=cls;return e};
+
+const inspectionGroups=[
+ ['Master bedroom', [['ceiling','Check the ceiling for mold or damp marks.']]],
+ ['Bathroom', [['skylight','Check the skylight for leaks or damp.'],['rain-shower','Run the rain shower.'],['handheld','Run the handheld showerhead.'],['shower-drain','Make sure the shower drain is open and check how fast the water drains.'],['toilet','Flush the toilet, wait for it to refill, and check that it stops running.'],['bidet','Close the bidet sprayer valve after the toilet refills.'],['bath-sink','Run the bathroom sink briefly and check that it drains.']]],
+ ['Kitchen', [['kitchen-sink','Run the kitchen sink briefly and check that it drains.']]],
+ ['Storage', [['humidity','Check the storage room for humidity or damp.']]],
+ ['Garden and outdoor drains', [['garden-sinks','Check every garden sink.'],['garden-drains','Inspect both small round garden drains for leaves or plastic.'],['manhole','Check the manhole opening for leaves or plastic blocking it. No entry.'],['outdoor-shower','Check the small round drain under the outdoor shower.'],['main-drain','Check the large drain in front of the wooden door where the pipes meet. Make sure plastic is not blocking it.']]],
+ ['All rooms', [['serap-air','Check the serap air moisture absorbers in every room, including bathrooms. Count any full ones that need replacing.']]]
+];
+const localChecks=new Map();
+function renderChecklist(d,r){
+ r.append(mk('h3','Checklist and findings'));
+ const notes=new Map(), linked=new Set();
+ if(d.id==='sample-1'){for(const t of d.findings??[]){const key=t.includes('Garden drains')?'garden-drains':t.includes('Outdoor shower')?'outdoor-shower':null;if(key){notes.set(key,t);linked.add(t);}}}
+ if(!localChecks.has(d.id))localChecks.set(d.id,new Set(d.checked??(d.id==='sample-1'?[...notes.keys()]:[])));
+ const checks=localChecks.get(d.id);
+ for(const [room,items] of inspectionGroups){const group=mk('fieldset',null,'checklist-group');group.append(mk('legend',room));for(const [key,label] of items){const row=mk('label',null,'checklist-row'),body=mk('span',label),box=mk('input');box.type='checkbox';box.checked=checks.has(key);box.addEventListener('change',()=>{if(box.checked)checks.add(key);else checks.delete(key);});if(notes.has(key))body.append(mk('small',notes.get(key)));row.append(body,box);group.append(row);}r.append(group);}
+ const other=(d.findings??[]).filter(t=>!linked.has(t));if(other.length){const list=mk('ul',null,'checklist-extra-findings');for(const t of other)list.append(mk('li',t));r.append(list);}
+}
 function show(id){const d=visits.find(x=>x.id===id),r=$('#report');r.hidden=false;r.replaceChildren();const stable=(label,body)=>r.append(mk('h3',label),mk('p',body));const title=mk('h2',d?.title||'No visits yet');title.id='day-title';if(d)r.append(mk('span',d.date||d.label,'tag'));r.append(title);if(!d){r.append(mk('p','Completed visit reports will appear here.'));return}
-stable('Summary',d.summary);const list=mk('ul');for(const t of d.findings??[])list.append(mk('li',t));r.append(mk('h3','Checklist and findings'),list);stable('Follow-up',d.next||'None recorded.');r.append(mk('h3','Photos'));
+renderChecklist(d,r);stable('Follow-up',d.next||'None recorded.');r.append(mk('h3','Photos'));
 if(!d.photos?.length)r.append(mk('p','No photo attached.','soft'));
 for(const p of d.photos??[]){try{const url=new URL(p.src,location.href);if(url.origin!==location.origin&&url.protocol!=='https:')continue;const figure=mk('figure'),img=mk('img'),caption=mk('figcaption',p.label);img.src=url.href;img.alt=p.label;figure.append(img,caption);if(p.source&&p.credit){const url=new URL(p.source);if(url.protocol==='https:'){const credit=mk('a',p.credit);credit.href=url.href;caption.append(mk('span',' · '),credit);}}r.append(figure);}catch{}}
 r.append(mk('h3','Videos'));if(!d.clips?.length)r.append(mk('p','No video attached.','soft'));
